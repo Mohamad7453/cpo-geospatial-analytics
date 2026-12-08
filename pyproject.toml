@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cpo-geospatial-analytics"
+version = "0.1.0"
+description = "A reproducible geospatial delivery analytics demo with H3, DuckDB, and Parquet."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "dash==2.18.2",
+  "plotly==5.24.1",
+  "pandas==2.2.3",
+  "numpy==2.1.3",
+  "duckdb==1.1.3",
+  "pyarrow==18.1.0",
+  "h3==4.2.2",
+  "waitress==3.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4"]
+
+[project.scripts]
+cpo-demo-build = "cpo_demo.pipeline:main"
+cpo-demo = "cpo_demo.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cpo_demo = ["assets/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

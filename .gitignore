@@ -1,0 +1,34 @@
+# Environments and build products
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated demo datasets and logs; rebuild from the seeded generator.
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.db
+*.log
+
+# Private configuration and source archives never belong in the public demo.
+.env
+.env.*
+*.key
+*secrets*.py
+*credentials*.json
+*.rar
+*.zip
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
